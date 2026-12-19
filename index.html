@@ -188,7 +188,7 @@ input[type=color]{width:46px;height:38px;padding:2px;border:1px solid var(--line
     <div class="side">
       <section class="panel" aria-labelledby="edH">
         <h2 id="edH">블러셔 정보</h2>
-        <p class="hint" id="edEmpty">지도에서 색을 누르면 여기서 이름과 색을 고칠 수 있어요.</p>
+        <p class="hint" id="edEmpty">지도에서 색을 누르면 여기서 이름과 색을 고칠 수 있습니다.</p>
         <form class="form" id="form" hidden onsubmit="return false">
           <div class="row">
             <label for="fName">이름<input type="text" id="fName" maxlength="40" autocomplete="off"></label>
@@ -201,8 +201,8 @@ input[type=color]{width:46px;height:38px;padding:2px;border:1px solid var(--line
           <div class="photo">
             <span class="pv" id="pv"></span>
             <div class="pcol">
-              <div class="actions"><button type="button" class="btn" id="pickPhoto">사진 올리기</button><button type="button" class="btn" id="delPhoto" hidden>사진 빼기</button></div>
-              <small>사진은 가운데 정사각형으로 잘려서 원 안에 들어가요.</small>
+              <div class="actions"><button type="button" class="btn" id="pickPhoto">사진 업로드</button><button type="button" class="btn" id="delPhoto" hidden>사진 빼기</button></div>
+              <small>사진은 가운데 정사각형으로 잘려서 원 안에 들어갑니다.</small>
             </div>
             <input type="file" id="fPhoto" accept="image/*" hidden>
           </div>
@@ -378,7 +378,7 @@ function initStore(){
   function authUi(m){
     mode=m;var up=m==="up",rc=m==="reset",np=m==="newpw";
     $("authT").textContent=np?"새 비밀번호":rc?"비밀번호 재설정":up?"가입하기":"로그인";
-    $("authD").textContent=np?"새 비밀번호를 입력해 주세요.":rc?"가입한 이메일로 재설정 링크를 보내요.":"내 블러셔는 내 계정에만 저장돼요.";
+    $("authD").textContent=np?"새 비밀번호를 입력해 주세요.":rc?"가입한 이메일로 재설정 링크를 발송합니다.":"내 색조템은 내 계정에만 저장돼요.";
     $("aEmailL").hidden=np;$("aPwL").hidden=rc;
     $("aPw").autocomplete=up||np?"new-password":"current-password";
     $("aGo").textContent=np?"비밀번호 저장":rc?"메일 보내기":up?"가입하기":"로그인";
