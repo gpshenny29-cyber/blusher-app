@@ -253,8 +253,8 @@ function migrate(it){if(it.kind==="lip"&&OLDCAT[it.cat])it.cat=OLDCAT[it.cat];re
    - 레드류(HSL 명도 .35~.45)가 중명도로 놓이도록 L을 [.75,.15]로 잡았어요. 체리·클래식 레드는 중명도·고채도(바깥 원), 푸시아는 라이트 쿨 고채도, 누드류는 안쪽 원.
    - 예시 제품은 5번째 값에 [x,y]를 적으면 그 자리에 고정돼요. */
 var KINDS={
- blusher:{name:"블러셔",ttl:"내 블러셔 컬러맵",sub:"가진 블러셔를 색 느낌대로 배치해서 비슷한 색을 한눈에 찾아요. 원을 끌어서 위치를 옮기세요.",catLabel:"제형",cats:["powder","cream","liquid","stick"],def:"powder",hex:"#d9708a",newName:"새 블러셔",L:[.97,.40]},
- lip:{name:"립 제품",ttl:"내 립 컬러맵",sub:"가진 립 제품을 색 느낌대로 배치해서 비슷한 색을 한눈에 찾아요. 원을 끌어서 위치를 옮기세요.",catLabel:"립 종류",cats:["tintGlow","tintMatte","stickGlow","stickMatte","lipGloss","balm","pot"],def:"stickMatte",hex:"#c4455a",newName:"새 립 제품",round:true,L:[.75,.15]}
+ blusher:{name:"블러셔",ttl:"MY 블러셔 컬러맵",sub:"가진 블러셔를 색 느낌대로 배치해서 비슷한 색을 한눈에 찾아요. 원을 끌어서 위치를 옮기세요.",catLabel:"제형",cats:["powder","cream","liquid","stick"],def:"powder",hex:"#d9708a",newName:"새 블러셔",L:[.97,.40]},
+ lip:{name:"립 제품",ttl:"MY 립 컬러맵",sub:"가진 립 제품을 색 느낌대로 배치해서 비슷한 색을 한눈에 찾아요. 원을 끌어서 위치를 옮기세요.",catLabel:"립 종류",cats:["tintGlow","tintMatte","stickGlow","stickMatte","lipGloss","balm","pot"],def:"stickMatte",hex:"#c4455a",newName:"새 립 제품",round:true,L:[.75,.15]}
 };
 var EX_B=[
  ["피치 코랄","powder","#f2a287",.14,.22,"BEST"],["로즈 핑크","cream","#e8879b",.62,.36,"MAIN"],["누드 베이지","powder","#d9a893",.30,.46,"MAIN"],
