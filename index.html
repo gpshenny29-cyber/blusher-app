@@ -9,7 +9,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}</style>
-<title>내 블러셔 컬러맵</title>
+<title>보유 블러셔 컬러맵</title>
 <meta name="claude:search" content="가진 블러셔를 웜/쿨, 라이트/딥 두 축의 지도 위에 작은 색 원으로 배치해 정리하는 도구입니다. 블러셔를 추가하고, 원을 끌어서 위치를 옮기고, 실제 제품 사진을 원에 넣고, 유통기한을 적어 두며, 파우더·크림·리퀴드·스틱 제형별로 걸러 볼 수 있습니다. 립스틱 색상 분류, 블러셔 컬러 차트, 퍼스널 컬러 지도, 컬렉션 정리 앱과 비슷합니다.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700&display=swap">
@@ -155,7 +155,7 @@ input[type=color]{width:46px;height:38px;padding:2px;border:1px solid var(--line
 <div class="page">
   <header>
     <div>
-      <h1 id="ttl">내 블러셔 컬러맵</h1>
+      <h1 id="ttl">MY 블러셔 컬러맵</h1>
       <p class="sub" id="sub">가진 블러셔를 색 느낌대로 배치해서 비슷한 색을 한눈에 찾아요. 원을 끌어서 위치를 옮기세요.</p>
     </div>
     <div class="hr"><div id="status" role="status">불러오는 중</div><button type="button" class="chip" id="logout" hidden>로그아웃</button></div>
@@ -182,7 +182,7 @@ input[type=color]{width:46px;height:38px;padding:2px;border:1px solid var(--line
       </div>
       <div class="legend"><span><b>MAIN</b> 주력으로 쓰는 색</span><span><b>BEST</b> 가장 아끼는 색</span><span>테두리 색은 제형</span><span><i class="lg" style="background:var(--danger)"></i>유통기한 지남</span><span><i class="lg" style="background:#e08a1e"></i>30일 이내</span>
         <label class="sz" for="sz">원 크기<input type="range" id="sz" min="3" max="10" step="0.5" value="5.6"></label></div>
-      <div class="banner" id="banner"><span>지금 보이는 색은 예시예요. 제품을 추가하면 사라져요.</span><button type="button" id="hideEx">예시 숨기기</button></div>
+      <div class="banner" id="banner"><span>지금 보이는 색은 예시입니다. 제품을 추가하면 사라져요.</span><button type="button" id="hideEx">예시 숨기기</button></div>
     </div>
 
     <div class="side">
@@ -229,7 +229,7 @@ input[type=color]{width:46px;height:38px;padding:2px;border:1px solid var(--line
 <div class="authwrap" id="auth" hidden>
   <form class="panel form auth" id="authForm" novalidate>
     <h2 id="authT">로그인</h2>
-    <p class="hint" id="authD">내 블러셔는 내 계정에만 저장돼요.</p>
+    <p class="hint" id="authD">내 색조템은 내 계정에만 저장돼요.</p>
     <label for="aEmail" id="aEmailL">이메일<input type="email" id="aEmail" autocomplete="email" inputmode="email"></label>
     <label for="aPw" id="aPwL">비밀번호<input type="password" id="aPw" autocomplete="current-password" minlength="6"></label>
     <p class="hint" id="authMsg" role="alert" style="color:var(--danger)"></p>
