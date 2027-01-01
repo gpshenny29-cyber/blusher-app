@@ -17,8 +17,8 @@
 .map.grid .sw.pal .nm{font-size:max(9px,1.15cqw);white-space:nowrap;justify-self:center}
 }
 </style>
-<title>내 블러셔 컬러맵</title>
-<meta name="claude:search" content="가진 블러셔를 웜/쿨, 라이트/딥 두 축의 지도 위에 작은 색 원으로 배치해 정리하는 도구입니다. 블러셔를 추가하고, 원을 끌어서 위치를 옮기고, 실제 제품 사진을 원에 넣고, 유통기한을 적어 두며, 파우더·크림·리퀴드·스틱 제형별로 걸러 볼 수 있습니다. 립스틱 색상 분류, 블러셔 컬러 차트, 퍼스널 컬러 지도, 컬렉션 정리 앱과 비슷합니다.">
+<title>MY블러셔 컬러맵</title>
+<meta name="claude:search" content="보유한 블러셔를 웜/쿨, 라이트/딥 두 축의 지도 위에 색 원으로 배치해 정리하는 도구입니다. 블러셔를 추가하고, 원을 끌어서 위치를 옮기고, 실제 제품 사진을 원에 넣고, 유통기한을 적어 두며, 파우더·크림·리퀴드·스틱 제형별로 걸러 볼 수 있습니다. 립스틱 색상 분류, 블러셔 컬러 차트, 퍼스널 컬러 지도, 컬렉션 정리 앱과 비슷합니다.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700&display=swap">
 <style>
@@ -188,8 +188,8 @@ input[type=color]{width:46px;height:38px;padding:2px;border:1px solid var(--line
 <div class="page">
   <header>
     <div>
-      <h1 id="ttl">내 블러셔 컬러맵</h1>
-      <p class="sub" id="sub">가진 블러셔를 색 느낌대로 배치해서 비슷한 색을 한눈에 찾아요. 원을 끌어서 위치를 옮기세요.</p>
+      <h1 id="ttl">MY블러셔 컬러맵</h1>
+      <p class="sub" id="sub">보유한 블러셔를 컬러맵에 정리해 비슷한 색을 한눈에 찾아요. 원을 끌어서 위치를 옮기세요.</p>
     </div>
     <div class="hr"><div id="status" role="status">불러오는 중</div><button type="button" class="chip" id="logout" hidden>로그아웃</button></div>
   </header>
@@ -220,7 +220,7 @@ input[type=color]{width:46px;height:38px;padding:2px;border:1px solid var(--line
       </div>
       <div class="legend"><span><b>MAIN</b> 주력으로 쓰는 색</span><span><b>BEST</b> 가장 아끼는 색</span><span id="ringL">테두리 색은 제형</span><span><i class="lg" style="background:var(--danger)"></i>유통기한 지남</span><span><i class="lg" style="background:#e08a1e"></i>30일 이내</span>
         <label class="sz" for="sz"><span id="szL">원 크기</span><input type="range" id="sz" min="3" max="10" step="0.5" value="5.6"></label></div>
-      <div class="banner" id="banner"><span>지금 보이는 색은 예시예요. 제품을 추가하면 사라져요.</span><button type="button" id="hideEx">예시 숨기기</button></div>
+      <div class="banner" id="banner"><span>지금 보이는 색은 예시입니다. 제품을 추가하면 사라져요.</span><button type="button" id="hideEx">예시 숨기기</button></div>
     </div>
 
     <div class="side">
@@ -241,7 +241,7 @@ input[type=color]{width:46px;height:38px;padding:2px;border:1px solid var(--line
             <span class="pv" id="pv"></span>
             <div class="pcol">
               <div class="actions"><button type="button" class="btn" id="pickPhoto">사진 올리기</button><button type="button" class="btn" id="delPhoto" hidden>사진 빼기</button><button type="button" class="btn" id="rotPhoto" hidden>회전 ↻</button><button type="button" class="btn" id="noBg">배경 지우기</button><button type="button" class="btn" id="undoPhoto" hidden>되돌리기</button></div>
-              <small id="photoHint">사진은 가운데 정사각형으로 잘려서 원 안에 들어가요.</small>
+              <small id="photoHint">사진은 가운데 정사각형으로 잘려서 원 안에 들어갑니다.</small>
             </div>
             <input type="file" id="fPhoto" accept="image/*" hidden>
           </div>
@@ -472,7 +472,7 @@ function persist(id){
   var it=byId(id);if(!it||it.example||!store)return Promise.resolve();
   var p=(chains[id]||Promise.resolve()).then(function(){return store.save(it)}).catch(function(e){
     var c=e&&e.code;
-    toast(c==="invalid_argument"?"이 페이지를 편집할 권한이 없어서 저장하지 못했어요.":c==="quota_exceeded"?"저장 공간이 가득 찼어요.":"저장하지 못했어요. 잠시 뒤 다시 시도해 주세요.");
+    toast(c==="invalid_argument"?"이 페이지를 편집할 권한이 없습니다. 저장 실패.":c==="quota_exceeded"?"저장 공간이 가득 참.":"저장 실패. 잠시 뒤 다시 시도해 주세요.");
   }).then(function(){delete dirty[id]});
   chains[id]=p;return p;
 }
@@ -506,11 +506,11 @@ function initStore(){
   function showAuth(on){$("auth").hidden=!on;$("logout").hidden=on}
   function niceErr(e){var m=(e&&e.message)||"";
     if(/Invalid login/i.test(m))return"이메일이나 비밀번호가 맞지 않아요.";
-    if(/already registered/i.test(m))return"이미 가입된 이메일이에요. 로그인해 주세요.";
+    if(/already registered/i.test(m))return"이미 가입된 계정. 로그인해 주세요.";
     if(/Password should/i.test(m))return"비밀번호는 6자 이상이어야 해요.";
     if(/confirm/i.test(m))return"메일의 인증 링크를 먼저 눌러 주세요.";
-    if(/rate limit/i.test(m))return"잠시 뒤 다시 시도해 주세요.";
-    return"처리하지 못했어요. 잠시 뒤 다시 시도해 주세요."}
+    if(/rate limit/i.test(m))return"잠시 뒤 다시 시도.";
+    return"처리 실패. 잠시 뒤 다시 시도."}
 
   $("aSwap").addEventListener("click",function(){authUi(mode==="in"?"up":"in")});
   $("aForgot").addEventListener("click",function(){authUi("reset")});
@@ -747,7 +747,7 @@ $("rotPhoto").addEventListener("click",function(){
     var o=canvasOf(c.height,c.width),g=o.getContext("2d");
     g.translate(o.width,0);g.rotate(Math.PI/2);g.drawImage(c,0,0);
     undo={id:id,photo:src};setPhoto(id,encode(o,isCut(src)));
-  }).catch(function(){toast("사진을 돌리지 못했어요.")});
+  }).catch(function(){toast("사진 회전 실패")});
 });
 $("undoPhoto").addEventListener("click",function(){if(!undo||undo.id!==selId)return;var u=undo;undo=null;setPhoto(u.id,u.photo)});
 $("noBg").addEventListener("click",function(){
@@ -760,7 +760,7 @@ $("noBg").addEventListener("click",function(){
 });
 $("fPhoto").addEventListener("change",function(e){
   var f=e.target.files&&e.target.files[0];e.target.value="";if(!f)return;
-  if(!/^image\//.test(f.type)){toast("이미지 파일만 올릴 수 있어요.");return}
+  if(!/^image\//.test(f.type)){toast("이미지 파일만 업로드 가능.");return}
   var id=selId,cur=byId(id);
   if(cur&&isPal(cur)){
     palFrom(f).then(function(r){
@@ -768,13 +768,13 @@ $("fPhoto").addEventListener("change",function(e){
       undo={id:id,photo:it.photo};
       if(it.auto&&r.spot){var p=freeSpot(r.spot,id);it.x=p.x;it.y=p.y}
       setPhoto(id,r.d);
-    }).catch(function(){toast("사진을 불러오지 못했어요. 다른 사진으로 다시 시도해 주세요.")});
+    }).catch(function(){toast("사진 불러오기 실패. 다른 사진으로 다시 시도해 주세요.")});
     return;
   }
   photoFrom(f).then(function(d){
     var it=byId(id);if(!it||it.example)return;
     undo=null;$("undoPhoto").hidden=true;it.photo=d.d;if(d.hex){it.hex=d.hex;$("fHex").value=d.hex;$("hexV").textContent=d.hex.toUpperCase();toast("사진에서 색을 뽑았어요: "+d.hex.toUpperCase())}queueSave(id);renderMap();renderList();fillPhoto(it);
-  }).catch(function(){toast("사진을 불러오지 못했어요. 다른 사진으로 다시 시도해 주세요.")});
+  }).catch(function(){toast("사진 불러오기 실패. 다른 사진으로 다시 시도해 주세요.")});
 });
 $("sz").addEventListener("input",function(){applySz();try{localStorage.setItem("colormap-size-v1",$("sz").value)}catch(_){}renderAll()});
 $("auto").addEventListener("click",function(){
@@ -791,10 +791,10 @@ $("auto").addEventListener("click",function(){
   edit(function(it){var p=freeSpot(autoPos(it.hex,it.kind),it.id);it.x=p.x;it.y=p.y})});
 $("del").addEventListener("click",function(){
   var it=selId&&byId(selId);if(!it||it.example)return;
-  if(!armed){armed=true;$("del").textContent="한 번 더 누르면 삭제돼요";$("del").classList.add("arm");return}
+  if(!armed){armed=true;$("del").textContent="한 번 더 누르면 삭제";$("del").classList.add("arm");return}
   var id=it.id;clearTimeout(timers[id]);delete dirty[id];
   items=items.filter(function(x){return x.id!==id});selId=null;
-  Promise.resolve(store&&store.remove(id)).catch(function(){toast("삭제하지 못했어요. 잠시 뒤 다시 시도해 주세요.")});
+  Promise.resolve(store&&store.remove(id)).catch(function(){toast("삭제 실패. 잠시 뒤 다시 시도해 주세요.")});
   renderAll();
 });
 mapEl.addEventListener("click",function(e){
